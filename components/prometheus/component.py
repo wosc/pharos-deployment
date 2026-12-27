@@ -29,11 +29,11 @@ class DownloadBinary(Component):
 
 class Prometheus(Component):
 
-    version = '3.16.0'
+    version = '3.17.0'
     url = (
         'https://github.com/prometheus/prometheus/releases/download/'
         'v{version}/prometheus-{version}.linux-amd64.tar.gz')
-    checksum = 'sha256:68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0f34'
+    checksum = 'sha256:9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427'
 
     def configure(self):
         self.url = self.url.format(version=self.version)
@@ -128,11 +128,11 @@ class Prom_Push(Component):
 
 class Prom_Alert(Component):
 
-    version = '0.35.0'
+    version = '0.35.1'
     url = (
         'https://github.com/prometheus/alertmanager/releases/download/'
         'v{version}/alertmanager-{version}.linux-amd64.tar.gz')
-    checksum = 'sha256:6c7752a903c40c8a749e0b29df9240437e4fbb8228068d0af8807377db32addd'
+    checksum = 'sha256:626bb9ae4486e14044705a6d6a0394f2ad8e3bf40df918f18f15b3d3775aa069'
 
     pushover_user_key = None
     pushover_api_key = None

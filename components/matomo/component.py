@@ -13,11 +13,11 @@ from batou_ext.user import User, GroupMember
 
 class Matomo(Component):
 
-    version = '6.0.0'
+    version = '6.0.1'
     url = 'http://builds.matomo.org/matomo-{version}.tar.gz'
     # Since server sends `content-encoding` header, requests insists on already
     # unzipping. Thus, have to take the checksum from the .tar, not the .tar.gz!
-    checksum = 'sha256:9bf787e7eac0e3708ab593024ce30dbefdf6ff1e8f611ac71d3dbbdf9983175e'
+    checksum = 'sha256:f7f76caf175022fa79020cc4ded02864d74c792c16bdf2e856e037c066318977'
 
     packages = [
         'php8.5-cli',

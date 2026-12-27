@@ -7,10 +7,10 @@
 certifi==2026.11.20       # via requests
 charset-normalizer==3.5.3  # via requests
 github-vulnerability-exporter==1.5.2  # via -r requirements.in
-idna==3.21                # via requests
-prometheus-client==0.26.0  # via github-vulnerability-exporter
+idna==3.22                # via requests
+prometheus-client==0.27.0  # via github-vulnerability-exporter
 requests==2.34.2          # via github-vulnerability-exporter
-urllib3==2.8.0            # via requests
+urllib3==2.8.1            # via requests
 
 # The following packages are considered to be unsafe in a requirements file:
 setuptools==84.2.1        # via github-vulnerability-exporter

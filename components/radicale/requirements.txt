@@ -9,5 +9,5 @@ pytz==2026.6              # via vobject
 radicale==1.1.7           # via -r requirements.in
 six==1.17.0               # via vobject
 tzdata==2026.6            # via python-dateutil, vobject
-vobject==0.9.12           # via -r requirements.in
+vobject==0.9.13           # via -r requirements.in
 waitress==3.0.2           # via -r requirements.in

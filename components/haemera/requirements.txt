@@ -25,7 +25,7 @@ translationstring==1.4    # via pyramid
 typing-extensions==4.16.0  # via sqlalchemy
 tzdata==2026.6            # via pendulum, python-dateutil, vobject
 venusian==3.1.1           # via pyramid
-vobject==0.9.12           # via ws-haemera
+vobject==0.9.13           # via ws-haemera
 waitress==3.0.2           # via -r requirements.in
 webob==1.8.11             # via pyramid
 zope-component==7.1       # via ws-haemera
