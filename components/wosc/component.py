@@ -102,6 +102,8 @@ class WoscDe(Component):
 
 class GRmusik(Component):
 
+    ui_password = None
+
     turawa_ports = {
         'router': '6080',
         'home': '6123',
@@ -116,6 +118,14 @@ class GRmusik(Component):
         self += File('/etc/nginx/sites-available/grmusik.de',
                      source='grmusik.de.conf')
         self += VHost(self._, site_enable=True)
+
+        password = b64encode(
+            hashlib.sha256(self.ui_password.encode('ascii')).digest()
+        ).decode('ascii')
+        self += File(
+            '/home/grmusik/public_html/turawa/.htpasswd',
+            content='gregorrenka:{SHA256}%s' % password,
+            sensitive_data=True)
 
 
 class RSSPull(Component):
