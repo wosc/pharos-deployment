@@ -12,6 +12,7 @@ from batou_ext.python import VirtualEnv, Requirements
 from batou_ext.user import User, GroupMember
 import batou.lib.python
 import hashlib
+import os
 
 
 class Backup(Component):
@@ -81,13 +82,16 @@ class Dailystrips(Component):
             '/home/wosc/public_html/dailystrips/favicon.png',
             source='kevinandkell.png', owner='wosc', group='wosc')
 
-        password = b64encode(
-            hashlib.sha256(self.ui_password.encode('ascii')).digest()
-        ).decode('ascii')
         self += File(
             '/home/wosc/public_html/dailystrips/.htpasswd',
-            content='wosc:{SHA256}%s' % password,
+            content='wosc:' + htpasswd(self.ui_password),
             sensitive_data=True)
+
+
+def htpasswd(password):
+    salt = os.urandom(8)
+    sha1 = hashlib.sha1(password.encode('ascii') + salt).digest()
+    return '{SSHA}' + b64encode(sha1 + salt).decode('ascii')
 
 
 class WoscDe(Component):
@@ -124,7 +128,7 @@ class GRmusik(Component):
         ).decode('ascii')
         self += File(
             '/home/grmusik/public_html/turawa/.htpasswd',
-            content='gregorrenka:{SHA256}%s' % password,
+            content='gregorrenka:' + htpasswd(self.ui_password),
             sensitive_data=True)
 
 
