@@ -119,6 +119,13 @@ class GRmusik(Component):
         self += User(
             'grmusik', home='/home/grmusik',
             shell='/usr/lib/openssh/sftp-server')
+        self += User(
+            'grftp', home='/home/grftp',
+            shell='/usr/lib/openssh/sftp-server')
+        self += File(
+            '/etc/ssh/sshd_config.d/grmusik.conf', source='sftp.conf',
+            is_template=False)
+
         self += File('/etc/nginx/sites-available/grmusik.de',
                      source='grmusik.de.conf')
         self += VHost(self._, site_enable=True)
